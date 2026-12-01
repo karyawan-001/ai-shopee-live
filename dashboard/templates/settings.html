@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block judul %}Pengaturan API{% endblock %}
+{% block isi %}
+<h2>Pengaturan API</h2>
+<p>Semua kredensial disimpan di file <code>.env</code> (tidak pernah di-commit). Halaman ini hanya menampilkan STATUS — bukan nilai kredensialnya.</p>
+<table>
+  <tr><th>Pengaturan</th><th>Status</th><th>Keterangan</th></tr>
+  <tr><td>Nama toko</td><td>{{ nama_toko }}</td><td>Dari .env NAMA_TOKO</td></tr>
+  <tr><td>RTMP Shopee</td><td>{{ "✅ terisi" if rtmp_tersedia else "❌ belum diisi" }}</td><td>SHOPEE_RTMP_URL + SHOPEE_STREAM_KEY (per sesi)</td></tr>
+  <tr><td>Shopee Open Platform</td><td>{{ "✅ aktif" if shopee_api else "⚪ nonaktif" }}</td><td>Butuh partner app + otorisasi toko</td></tr>
+  <tr><td>Affiliate Open API</td><td>{{ "✅ aktif" if affiliate_api else "⚪ nonaktif" }}</td><td>Butuh AppId + Secret</td></tr>
+  <tr><td>Gemini AI</td><td>{{ "✅ aktif" if gemini else "⚪ nonaktif (template)" }}</td><td>Opsional — tanpa ini sistem tetap jalan</td></tr>
+  <tr><td>Suara TTS default</td><td>{{ suara }}</td><td>SUARA_TTS di .env</td></tr>
+</table>
+<p>Panduan konfigurasi: <code>docs/CONFIG-SHOPEE.md</code> dan <code>docs/CONFIG-AFFILIATE-API.md</code>.</p>
+<p><b>Keamanan:</b> jangan pernah membagikan isi .env, stream key, atau token ke siapa pun. Stream key Shopee hanya berlaku satu sesi — ganti sebelum tiap live.</p>
+{% endblock %}

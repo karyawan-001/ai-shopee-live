@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block judul %}Auto Reply{% endblock %}
+{% block isi %}
+<h2>AI Auto Reply Komentar</h2>
+<p><b>Manual bridge:</b> ketik komentar penonton di bawah ini — AI akan menjawab, dan jawabannya dibacakan lewat TTS ke dalam live. Bila Livestream API aktif, komentar masuk otomatis.</p>
+<h3>Masukkan Komentar (Manual)</h3>
+<input id="ar-user" placeholder="Username penonton" value="penonton">
+<input id="ar-teks" placeholder="Tulis komentar penonton..." size="50">
+<button onclick="kirimKomentar()">Kirim ke Antrean</button>
+<button onclick="prosesBalasan()">TEST AUTO REPLY (proses 1 komentar)</button>
+<p id="hasil-ar"></p>
+<h3>Antrean (belum dijawab)</h3>
+<ul>
+  {% for k in antrean %}<li><b>{{ k.username }}:</b> {{ k.teks }}</li>
+  {% else %}<li>Antrean kosong.</li>{% endfor %}
+</ul>
+<h3>Riwayat Komentar</h3>
+<ul>
+  {% for k in riwayat %}
+  <li><b>{{ k.username }}:</b> {{ k.teks }}
+    {% if k.jawaban %}→ <i>{{ k.jawaban }}</i>{% endif %}</li>
+  {% else %}<li>Belum ada komentar.</li>{% endfor %}
+</ul>
+{% endblock %}

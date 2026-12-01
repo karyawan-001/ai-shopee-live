@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% block judul %}Statistik{% endblock %}
+{% block isi %}
+<h2>Statistik Live</h2>
+<p><small>Semua angka di sini HANYA dari data nyata (API / entri manual). Bila data tidak tersedia, tertulis "tidak tersedia" — tidak ada angka yang dikarang.</small></p>
+<h3>Sesi Terakhir</h3>
+{% if sesi.ada_data %}
+<p>Mulai: {{ sesi.mulai }} — Selesai: {{ sesi.selesai or "-" }}</p>
+<p>Penonton maks: {{ sesi.penonton_maks }}</p>
+<p>Komentar: {{ sesi.komentar }}</p>
+<p>Klik produk: {{ sesi.klik_produk }}</p>
+<p>Pesanan: {{ sesi.pesanan }}</p>
+<p>Komisi: {{ sesi.komisi }}</p>
+{% else %}
+<p>Belum ada sesi live yang tercatat.</p>
+{% endif %}
+<h3>Riwayat Sesi</h3>
+<ul>
+  {% for s in riwayat_sesi %}
+  <li>#{{ s.id }} — {{ s.mulai }} — penonton: {{ s.penonton_maks or "tidak tersedia" }} — komentar: {{ s.komentar }}</li>
+  {% else %}<li>Belum ada riwayat.</li>{% endfor %}
+</ul>
+<h3>Penjualan Manual per Produk</h3>
+<ul>
+  {% for p in per_produk %}
+  <li>{{ p.produk_nama }} — terjual: {{ p.total_jual }} — komisi tercatat: {{ p.total_komisi or "tidak tersedia" }}</li>
+  {% else %}<li>Belum ada penjualan manual yang dicatat.</li>{% endfor %}
+</ul>
+{% endblock %}

@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+{% block judul %}Dashboard{% endblock %}
+{% block isi %}
+<h2>Dashboard Utama</h2>
+<div class="grid">
+  <div class="kartu">
+    <h3>Status Live</h3>
+    <p id="status-live">{{ "🔴 LIVE" if live.berjalan else "⚪ Idle" }}</p>
+    <p>Video: {{ live.video or "-" }}</p>
+    <a class="tombol" href="/live">Buka Live Streaming</a>
+  </div>
+  <div class="kartu">
+    <h3>Produk</h3>
+    <p>{{ produk|length }} produk terdaftar</p>
+    <a class="tombol" href="/produk">Kelola Produk</a>
+  </div>
+  <div class="kartu">
+    <h3>Sesi Terakhir</h3>
+    {% if sesi.ada_data %}
+    <p>Mulai: {{ sesi.mulai }}</p>
+    <p>Penonton maks: {{ sesi.penonton_maks }}</p>
+    <p>Komentar: {{ sesi.komentar }}</p>
+    {% else %}
+    <p>Belum ada sesi live yang tercatat.</p>
+    {% endif %}
+  </div>
+  <div class="kartu">
+    <h3>Koneksi</h3>
+    <p>RTMP Shopee: {{ "✅ terisi" if rtmp_tersedia else "❌ belum diisi" }}</p>
+    <p>Livestream API: {{ "✅ aktif" if shopee_api else "⚪ nonaktif (manual)" }}</p>
+    <p>Affiliate API: {{ "✅ aktif" if affiliate_api else "⚪ nonaktif (manual)" }}</p>
+    <a class="tombol" href="/pengaturan">Pengaturan API</a>
+  </div>
+</div>
+<h3>Jadwal Live</h3>
+<ul>
+  {% for j in jadwal %}<li>{{ "%02d:%02d"|format(j.jam[0], j.jam[1]) }} WIB</li>
+  {% else %}<li>Belum ada jadwal.</li>{% endfor %}
+</ul>
+{% endblock %}

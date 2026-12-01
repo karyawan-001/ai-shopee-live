@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% block judul %}Produk{% endblock %}
+{% block isi %}
+<h2>Manajemen Produk</h2>
+<p>Harga yang terakhir diperbarui &gt;24 jam lalu diberi label <b>STALE</b> — verifikasi ulang harga sebelum live. Naskah &amp; jawaban AI tidak akan menyebut harga spesifik untuk produk STALE.</p>
+<table>
+  <tr><th>#</th><th>Nama</th><th>Harga</th><th>Komisi</th><th>Unggulan</th><th>Status</th><th>Aksi</th></tr>
+  {% for p in produk %}
+  <tr>
+    <td>{{ p.id }}</td>
+    <td>{{ p.nama }}</td>
+    <td>{{ p.harga_diskon or p.harga }}</td>
+    <td>{{ p.komisi_persen or "-" }}%</td>
+    <td>{{ "⭐" if p.unggulan else "" }}</td>
+    <td>{{ "⚠️ STALE" if p.stale else "✅ segar" }}</td>
+    <td><button onclick="hapusProduk({{ p.id }})">Hapus</button></td>
+  </tr>
+  {% else %}
+  <tr><td colspan="7">Belum ada produk. Jalankan <code>python scripts/seed_products.py</code> untuk mengisi 5 produk awal.</td></tr>
+  {% endfor %}
+</table>
+<h3>Tambah Produk</h3>
+<form id="form-produk">
+  <input name="nama" placeholder="Nama produk" required>
+  <input name="harga" type="number" placeholder="Harga (Rp)" required>
+  <input name="kategori" placeholder="Kategori">
+  <input name="manfaat" placeholder="Manfaat">
+  <input name="kelebihan" placeholder="Kelebihan">
+  <input name="link_affiliate" placeholder="Link affiliate (opsional)">
+  <button type="submit">Tambah</button>
+</form>
+<p id="pesan-produk"></p>
+{% endblock %}

@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block judul %}Live Streaming{% endblock %}
+{% block isi %}
+<h2>Live Streaming</h2>
+{% if not rtmp_tersedia %}
+<p class="error">⚠️ RTMP Shopee belum diisi (SHOPEE_RTMP_URL + SHOPEE_STREAM_KEY di .env). Isi dulu sebelum live — lihat docs/CONFIG-SHOPEE.md. Bila akunmu belum punya opsi RTMP, gunakan mode live manual dari aplikasi Shopee.</p>
+{% endif %}
+<p>Status: <b id="live-status">{{ "🔴 LIVE" if live.berjalan else "⚪ Idle" }}</b></p>
+<div class="tombol-bar">
+  <button onclick="aksiLive('start')">▶ START LIVE</button>
+  <button onclick="aksiLive('pause')">⏸ PAUSE</button>
+  <button onclick="aksiLive('resume')">▶ RESUME</button>
+  <button onclick="aksiLive('stop')">⏹ STOP LIVE</button>
+</div>
+<h3>Produk untuk Live</h3>
+<ul>
+  {% for p in produk %}
+  <li>{{ p.nama }} — <button onclick="nextProduct({{ p.id }})">NEXT PRODUCT</button></li>
+  {% endfor %}
+</ul>
+<button onclick="aksiLive('start')">🔁 REPEAT PROMOTION (mulai ulang loop)</button>
+<p id="pesan-live"></p>
+<h3>Log Live</h3>
+<pre id="log-live">{% for l in live.log_terakhir %}{{ l }}
+{% endfor %}</pre>
+{% endblock %}

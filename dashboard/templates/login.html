@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Login — AI Shopee Live</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<main class="login">
+  <h1>🛒 AI Shopee Live</h1>
+  <p>Masukkan password dashboard (DASHBOARD_PASSWORD di .env).</p>
+  {% if error %}<p class="error">{{ error }}</p>{% endif %}
+  <form method="post">
+    <input type="password" name="password" placeholder="Password" required autofocus>
+    <button type="submit">Masuk</button>
+  </form>
+</main>
+</body>
+</html>

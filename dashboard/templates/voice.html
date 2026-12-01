@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block judul %}AI Voice{% endblock %}
+{% block isi %}
+<h2>AI Voice — Test Suara Presenter</h2>
+<p>Suara memakai edge-tts (gratis, tanpa API key). Bila gagal, sistem memakai gTTS lalu espeak.</p>
+<label>Gaya suara:
+<select id="voice-gaya">
+  {% for g in gaya %}<option value="{{ g }}">{{ g }}</option>{% endfor %}
+</select>
+</label><br><br>
+<label>Kalimat:
+<input id="voice-teks" size="60" value="Halo semuanya! Selamat datang di live kami.">
+</label><br><br>
+<button onclick="testVoice()">TEST AI VOICE</button>
+<p id="hasil-voice"></p>
+{% endblock %}

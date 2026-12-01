@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block judul %}Jadwal Live{% endblock %}
+{% block isi %}
+<h2>Jadwal Live</h2>
+<p>Jadwal aktif (WIB):</p>
+<ul>
+  {% for j in jadwal %}<li>{{ "%02d:%02d"|format(j.jam[0], j.jam[1]) }} WIB</li>
+  {% else %}<li>Belum ada jadwal aktif.</li>{% endfor %}
+</ul>
+<h3>Tambah Jadwal</h3>
+<input id="jadwal-jam" placeholder="HH:MM (mis. 19:00)" size="10">
+<input id="jadwal-produk" placeholder="ID produk (kosong = semua)" size="20">
+<button onclick="tambahJadwal()">Tambah</button>
+<p id="pesan-jadwal"></p>
+<p><small>Jadwal dijalankan oleh daemon: <code>python main.py --schedule</code> (atau Termux:Boot). Scheduler memeriksa tiap 30 detik.</small></p>
+{% endblock %}
