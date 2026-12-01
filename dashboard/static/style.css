@@ -1,0 +1,24 @@
+/* AI Shopee Live — tema gelap, ringan untuk HP. */
+* { box-sizing: border-box; }
+body { margin: 0; font-family: system-ui, -apple-system, sans-serif; background: #12121a; color: #eee; }
+header { background: #ee4d2d; color: #fff; padding: 12px 16px; }
+header h1 { margin: 0 0 8px; font-size: 20px; }
+nav { display: flex; flex-wrap: wrap; gap: 4px; }
+nav a { color: #fff; text-decoration: none; padding: 6px 10px; border-radius: 6px; background: rgba(0,0,0,.18); font-size: 14px; }
+nav a:hover { background: rgba(0,0,0,.35); }
+main { padding: 16px; max-width: 900px; margin: 0 auto; }
+footer { text-align: center; color: #888; padding: 16px; font-size: 13px; }
+h2 { border-bottom: 2px solid #ee4d2d; padding-bottom: 6px; }
+.grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; }
+.kartu { background: #1e1e2a; border: 1px solid #333; border-radius: 10px; padding: 14px; }
+.kartu h3 { margin-top: 0; }
+.tombol, button { display: inline-block; background: #ee4d2d; color: #fff; border: 0; border-radius: 8px; padding: 10px 16px; font-size: 15px; cursor: pointer; text-decoration: none; margin: 4px 2px; }
+.tombol:hover, button:hover { background: #d73211; }
+input, select, textarea { background: #222; color: #eee; border: 1px solid #444; border-radius: 6px; padding: 9px; margin: 4px 2px; font-size: 15px; max-width: 100%; }
+table { width: 100%; border-collapse: collapse; margin: 12px 0; font-size: 14px; }
+th, td { border: 1px solid #333; padding: 8px; text-align: left; }
+th { background: #1e1e2a; }
+.error { color: #ff8080; background: #3a1515; padding: 10px; border-radius: 8px; }
+.login { max-width: 360px; margin: 80px auto; text-align: center; }
+.login input { width: 100%; }
+pre { background: #000; color: #0f0; padding: 12px; border-radius: 8px; overflow-x: auto; font-size: 13px; }
