@@ -1,0 +1,32 @@
+# Kredensial & rahasia — JANGAN PERNAH di-commit.
+.env
+*.env
+secrets/
+*.pem
+*.key
+
+# Database lokal (berisi data produk & riwayat live).
+*.db
+*.sqlite
+*.sqlite3
+
+# Log.
+logs/*.log
+
+# Hasil render & audio sementara (besar, dibuat ulang tiap sesi).
+assets/audio_tmp/
+*.mp4
+*.mp3
+*.wav
+
+# Foto/video produk asli (milik user, bukan untuk repo publik).
+# README dan .gitkeep di assets/products/ tetap ikut ter-commit.
+assets/products/*
+!assets/products/.gitkeep
+!assets/products/README.md
+
+# Python.
+__pycache__/
+*.pyc
+.venv/
+venv/
